@@ -10,19 +10,17 @@
 #   - passing in a threshold
 #   - almost certainly Linux-only, I would expect it to bork horribly on Mac
 
-_p_df () {
+function _p_df {
     threshold=90  # percentage
     overthreshold=false
     diskcount=0
     sum=0
 
-    while read -r mountpoint
-    do
+    while read -r mountpoint ; do
         percent=$( df --output=pcent "${mountpoint}" | tail -n +2 | tr -d '%' )
         (( sum += percent ))
         # shellcheck disable=SC2086  # "Double quote to prevent globbing and word splitting."
-        if [ ${percent} -gt ${threshold} ]
-        then
+        if (( percent > threshold )) ; then
             overthreshold=true
         fi
         (( diskcount++ ))
@@ -30,8 +28,7 @@ _p_df () {
 
     (( average = sum / diskcount ))
 
-    if ${overthreshold}
-    then
+    if ${overthreshold} ; then
         # shellcheck disable=SC2154  # "[colour] referenced but not assigned"
         echo -en "${_pc_b_red}"
     fi

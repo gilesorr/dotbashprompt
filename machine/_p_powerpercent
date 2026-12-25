@@ -5,21 +5,19 @@
 # TODO:
 # - Linux version would almost certainly barf on dual batteries
 
-_p_powerpercent () {
-    if [ "${_p_os}" == "Linux" ]
-    then
+function _p_powerpercent {
+    if [[ "${_p_os}" == "Linux" ]] ; then
         # On a Linux system:
-        if [ -d /sys/class/power_supply/BAT?/ ] # Check there's a battery
-        then
+        # Check there's a battery
+        if [[ $(ls -d /sys/class/power_supply/BAT?/ 2>/dev/null | wc -l) != 0 ]] ; then
             command cat /sys/class/power_supply/BAT?/capacity
         fi
-    elif [ "${_p_os}" == "Darwin" ]
-    then # On a Mac:
+    # On a Mac:
+    elif [[ "${_p_os}" == "Darwin" ]] ; then
         # This matches on Sierra, should also match on El Capitan:
         tmp=$(command pmset -g batt | command tail -1 | command sed 's/.*[[:space:]]\([1-9][0-9]*\)%;.*/\1/')
         re='^[0-9]+$'
-        if [[ ${tmp} =~ ${re} ]]
-        then
+        if [[ ${tmp} =~ ${re} ]] ; then
             echo -n "${tmp}"
         fi # if it's not numeric, the system doesn't have a battery?
     else

@@ -7,10 +7,9 @@
 #
 # WARNING: doesn't handle Mac, only returns "?"
 
-_p_df_sl () {
+function _p_df_sl {
     # shellcheck disable=SC2154  # "referenced but not assigned"
-    if [ "${_p_os}" == "Darwin" ]
-    then
+    if [[ "${_p_os}" == "Darwin" ]] ; then
         # This doesn't work on Mac
         echo "?"
     fi
@@ -22,14 +21,11 @@ _p_df_sl () {
     mid_char="◐"
     okay_char="○"
 
-    while read -r mountpoint
-    do
+    while read -r mountpoint ; do
         percent=$( command df --output=pcent "${mountpoint}" | command tail -n +2 | command tr -d '%' )
-        if [ "${percent}" -gt "${warning}" ]
-        then
+        if (( percent > warning )) ; then
             echo -n "${warning_char}"
-        elif [ "${percent}" -gt "${okay}" ]
-        then
+        elif (( percent > okay )) ; then
             echo -n "${mid_char}"
         else
             echo -n "${okay_char}"

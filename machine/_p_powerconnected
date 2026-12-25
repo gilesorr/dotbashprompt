@@ -1,15 +1,15 @@
 #!/bin/bash
 # Gives a single character indicator of whether power is available.
 
-_p_powerconnected () {
+function _p_powerconnected {
     # shellcheck disable=SC2154  # "referenced but not assigned"
-    if [ "${_p_os}" == "Linux" ]
-    then
+    if [[ "${_p_os}" == "Linux" ]] ; then
         # On a Linux system:
         # shellcheck disable=SC2144  #  -d doesn't work with globs
         # (It seems to ...)
-        if [ -d /sys/class/power_supply/BAT?/ ] # Check there's a battery
-        then
+        #
+        # Check there's a battery
+        if [[ $(ls -d /sys/class/power_supply/BAT?/ 2>/dev/null | wc -l) != 0 ]] ; then
             case $(cat /sys/class/power_supply/BAT?/status) in
                 Full)           echo "" ;;
                 Discharging)    echo "▼";;
@@ -20,8 +20,8 @@ _p_powerconnected () {
                 *)           echo "";;
             esac
         fi
-    elif [ "${_p_os}" == "Darwin" ]
-    then # On a Mac:
+    # On a Mac:
+    elif [[ "${_p_os}" == "Darwin" ]] ; then
         # This matches on Sierra and should work on El Capitan:
         tmp=$(command pmset -g batt | command tail -1 | command sed 's/.*[[:space:]]\([^[:space:]]*charg[^[:space:]]*\);.*/\1/')
         case ${tmp} in

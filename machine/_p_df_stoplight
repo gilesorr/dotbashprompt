@@ -14,9 +14,8 @@
 #   characters like these (if you don't know what that means, don't worry
 #   about it).
 
-_p_df_stoplight () {
-    if [ "${_p_os}" == "Darwin" ]
-    then
+function _p_df_stoplight {
+    if [[ "${_p_os}" == "Darwin" ]] ; then
         # This doesn't work on Mac
         echo "?"
         return
@@ -33,15 +32,12 @@ _p_df_stoplight () {
     _pc_b_mid="${_pc_b_yellow}"
     _pc_b_warning="${_pc_b_red}"
 
-    while read -r mountpoint
-    do
+    while read -r mountpoint ; do
         percent=$( command df --output=pcent "${mountpoint}" | command tail -n +2 | command tr -d '%' )
         # shellcheck disable=SC2086  # "Double quote to prevent globbing and word splitting."
-        if [ ${percent} -gt ${warning} ]
-        then
+        if (( percent > warning )) ; then
             echo -en "${_pc_b_warning}${warning_char}${_pc_nocolour}"
-        elif [ ${percent} -gt ${okay} ]
-        then
+        elif (( percent > okay )) ; then
             echo -en "${_pc_b_mid}${mid_char}${_pc_nocolour}"
         else
             echo -en "${_pc_b_okay}${okay_char}${_pc_nocolour}"

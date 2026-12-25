@@ -1,13 +1,11 @@
 #!/bin/bash
 # Prints the number of CPUs
 
-_p_threadcount () {
+function _p_threadcount {
     # shellcheck disable=SC2154  # "referenced but not assigned"
-    if [ "${_p_os}" == "Linux" ]
-    then
+    if [[ "${_p_os}" == "Linux" ]] ; then
         numCPUs="$(command grep -c 'siblings' /proc/cpuinfo)"
-    elif [ "${_p_os}" == "Darwin" ]
-    then
+    elif [[ "${_p_os}" == "Darwin" ]] ; then
         # this method valid Monterey / 2022-02
         numCPUs="$(command sysctl -n hw.ncpu)"
     else

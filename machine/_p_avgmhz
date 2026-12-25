@@ -6,14 +6,12 @@
 # This doesn't have code to handle non-Linux (probably Mac) systems, and
 # will display only "?".
 
-_p_avgmhz () {
-    if [ -e /proc/cpuinfo ]
-    then
+function _p_avgmhz {
+    if [[ -e /proc/cpuinfo ]] ; then
         (( sum=0 ))
         (( numproc=0 ))
 
-        for value in $(command grep "cpu MHz" /proc/cpuinfo | command awk '{print $NF}' | command awk -F "." '{print $1}')
-        do
+        for value in $(command grep "cpu MHz" /proc/cpuinfo | command awk '{print $NF}' | command awk -F "." '{print $1}') ; do
             sum=$(( sum + value ))
             numproc=$(( numproc + 1 ))
         done

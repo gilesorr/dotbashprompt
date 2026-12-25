@@ -17,21 +17,18 @@
 MEDIUMLOAD=50
 HIGHLOAD=100
 
-_p_loadcaret2 () {
+function _p_loadcaret2 {
     load="$(command uptime | command awk '{print $(NF-2)}' | command tr -d ",")"
     percentload="$(command echo -e "scale=0 ; ${load}*100/${_p_numthreads}" | command bc)"
-    if (( percentload > HIGHLOAD ))
-    then
+    if (( percentload > HIGHLOAD )) ; then
         _p_loadcaret_color="${_pc_b_red}"
-    elif (( percentload > MEDIUMLOAD ))
-    then
+    elif (( percentload > MEDIUMLOAD )) ; then
         _p_loadcaret_color="${_pc_b_yellow}"
     else
         _p_loadcaret_color=""
     fi
 
-    if [ -n "${_p_loadcaret_color}" ]
-    then
+    if [[ -n "${_p_loadcaret_color}" ]] ; then
         echo -e "${_p_loadcaret_color}▲${_pc_nocolour}"
     fi
 }

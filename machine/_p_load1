@@ -3,7 +3,7 @@
 #
 # Removing the trailing comma isn't necessary on Mac, but is on Linux
 
-_p_load1 () {
+function _p_load1 {
     command uptime | command awk '{print $(NF-2)}' | command tr -d ","
 }
 
