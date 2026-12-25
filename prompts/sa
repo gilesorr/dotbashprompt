@@ -40,8 +40,7 @@ PS1+="${_pc_nocolour}"
 PS1+="\n"                  # newline
 PS1+="${_pc_b_gray}-"
 PS1+="${_pc_b_blue}-("
-if [ "${_p_has_battery}" == "true" ]
-then
+if [ "${_p_has_battery}" == "true" ] ; then
     PS1+="${_pc_b_purple}\$(_p_powerconnected)\$(_p_powerpercent)%"
     PS1+="${_pc_nocolour} "
 else

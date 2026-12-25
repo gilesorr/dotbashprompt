@@ -19,7 +19,7 @@ echo "Requires:     git"
 source "${PROMPTDIR}/_p_colours" # get colours into the environment
 source "${PROMPTDIR}/directory/_p_git_branch_only"
 source "${PROMPTDIR}/directory/_p_git_status_only"
-source "${PROMPTDIR}/directory/_p_xtermtitle"
+source "${PROMPTDIR}/directory/_p_termtitle"
 source "${PROMPTDIR}/machine/_p_powerconnected"
 source "${PROMPTDIR}/machine/_p_powerpercent"
 source "${PROMPTDIR}/session/_p_inother" # creates $_p_parentenv 
@@ -43,10 +43,10 @@ prompt_command () {
     # on Linux/Bash4 we need "\~", on Mac/Bash3 we need "~" in this
     # substitution, so we get around it by making it a variable ...:
     _p_dir="${PWD/${HOME}/${_p_tilde}}"
-    _p_xtermtitle # generates the _p_TITLEBAR variable
 }
 
 PROMPT_COMMAND=" prompt_command ; ${PROMPT_COMMAND} "
+_p_termtitle # generates the _p_TITLEBAR variable
 
 PS1="${_p_TITLEBAR}"
 # shellcheck disable=SC1001

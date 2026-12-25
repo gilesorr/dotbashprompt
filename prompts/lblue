@@ -19,7 +19,7 @@ source "${PROMPTDIR}/directory/_p_git_status_only"
 source "${PROMPTDIR}/machine/_p_powerconnected"
 source "${PROMPTDIR}/machine/_p_powerpercent"
 source "${PROMPTDIR}/session/_p_inother" # provides $_p_parentenv variable
-source "${PROMPTDIR}/directory/_p_xtermtitle"
+source "${PROMPTDIR}/directory/_p_termtitle"
 
 _p_blue1="\[\033[038;5;021m\]"
 _p_blue2="\[\033[038;5;027m\]"
@@ -29,16 +29,16 @@ _p_blue5="\[\033[038;5;045m\]"
 _p_blue6="\[\033[038;5;051m\]"
 _p_nocolour="\[\033[0m\]"
 
-prompt_command () {
+function prompt_command {
     _p_retval=$? # capture the return value before you change it w/prompt
-    if (( _p_retval == 0 ))
-    then
+    if (( _p_retval == 0 )) ; then
         # disappear the return value if it's zero
         _p_retval=""
     fi
 }
 
 PROMPT_COMMAND=" prompt_command ; ${PROMPT_COMMAND} "
+_p_termtitle # generates the _p_TITLEBAR variable
 
 PS1=""
 # add the terminal titlebar:
@@ -51,12 +51,10 @@ echo -en '\[\033[048;5;021m\] \[\033[048;5;027m\] \[\033[048;5;033m\] \[\033[048
 tput rc
 )"
 # battery display if we have it:
-if ${_p_has_battery}
-then
+if ${_p_has_battery} ; then
     PS1+="${_p_blue4}\$(_p_powerconnected)\$(_p_powerpercent)%${_p_nocolour} "
 fi
-if [ -n "${_p_parentenv}" ]
-then
+if [ -n "${_p_parentenv}" ] ; then
     PS1+="${_p_blue2}${_p_parentenv}${_p_nocolour} "
 fi
 PS1+="${_p_blue6}\${PWD//\${HOME}/\~} "
@@ -69,8 +67,7 @@ PS1+="\n"   ################################# NEWLINE
 PS1+="${_p_blue5}\u${_p_blue2}@${_p_blue5}\h${_p_nocolour}" # user@host
 # add the return value of the previous command if non-zero:
 PS1+="\$(
-if [ -n \"\${_p_retval}\" ]
-then
+if [ -n \"\${_p_retval}\" ] ; then
     echo \"\[\033[048;5;021m\]${_pc_b_red}\${_p_retval}${_p_nocolour}\"
 fi
 )"

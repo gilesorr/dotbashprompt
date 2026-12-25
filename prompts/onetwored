@@ -27,7 +27,7 @@ echo "Requires:     git"
 
 source "${PROMPTDIR}/_p_colours" # get colours into the environment
 source "${PROMPTDIR}/directory/_p_git"
-source "${PROMPTDIR}/directory/_p_xtermtitle"
+source "${PROMPTDIR}/directory/_p_termtitle"
 source "${PROMPTDIR}/machine/_p_uptime"
 source "${PROMPTDIR}/machine/_p_upseconds"
 
@@ -35,7 +35,7 @@ _p_minuptime=5 # days
 # shellcheck disable=SC2034  # appears unused ...
 minRemainingWidth=50
 
-_p_xtermtitle # generates the _p_TITLEBAR variable
+_p_termtitle # generates the _p_TITLEBAR variable
 
 prompt_command () {
     _p_retval=$? # capture the return value before you change it

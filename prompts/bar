@@ -17,14 +17,13 @@ echo "Requires:     git"
 source "${PROMPTDIR}/_p_colours" # get colours into the environment
 source "${PROMPTDIR}/directory/_p_git"
 source "${PROMPTDIR}/directory/_p_colourslashpwd"
-source "${PROMPTDIR}/directory/_p_xtermtitle"
+source "${PROMPTDIR}/directory/_p_termtitle"
 source "${PROMPTDIR}/machine/_p_powerconnected"
 source "${PROMPTDIR}/machine/_p_powerpercent"
 
-prompt_command () {
+function prompt_command {
     _p_retval=$? # capture the return value before you change it
-    if (( _p_retval == 0 ))
-    then
+    if (( _p_retval == 0 )) ; then
         # disappear the return value if it's zero
         _p_retval=""
     fi
@@ -38,13 +37,13 @@ prompt_command () {
     _p_newgit="$(_p_git)"
     # username @ hostname for length calculation:
     # was using ${USER} but it's less reliable than $(whoami)
-    local uath="$(whoami)@$(hostname -s)"
+    local uath
+    uath="$(whoami)@$(hostname -s)"
     # pwidth = prompt width
     # "+ 2" for the spaces between content
     pwidth=$(( pwidth + ${#_p_pow} + ${#uath} + ${#PWD} + ${#_p_newgit} + 2 ))
     _p_fill=""
-    if (( pwidth > COLUMNS ))
-    then
+    if (( pwidth > COLUMNS )) ; then
         # prompt is too wide, truncate the PWD
         # add two to compensate for added truncation indicator on prompt
         # ... we should have a variable length based on the verbiage used,
@@ -54,15 +53,14 @@ prompt_command () {
     else
         local filllength=$(( COLUMNS - pwidth ))
         (( i = 0 ))
-        while (( i < filllength ))
-        do
+        while (( i < filllength )) ; do
             _p_fill="${_p_fill} "
             i=$(( i + 1 ))
         done
     fi
 }
 
-_p_xtermtitle # generates the _p_TITLEBAR variable
+_p_termtitle # generates the _p_TITLEBAR variable
 
 export PROMPT_COMMAND="prompt_command"
 

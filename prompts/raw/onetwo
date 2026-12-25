@@ -25,44 +25,39 @@ echo "Requires:     git"
 
 source "${PROMPTDIR}/_p_colours" # get colours into the environment
 source "${PROMPTDIR}/directory/_p_git"
-source "${PROMPTDIR}/directory/_p_xtermtitle"
+source "${PROMPTDIR}/directory/_p_termtitle"
 source "${PROMPTDIR}/machine/_p_loadcaret2"
 source "${PROMPTDIR}/machine/_p_powerconnected"
 source "${PROMPTDIR}/machine/_p_powerpercent"
 source "${PROMPTDIR}/time/_p_topright_clock"
 
 # If _p_colour_main is red, this doesn't work well ...
-if ${_p_uid0}
-then
+if ${_p_uid0} ; then
     export _p_usercolour="${_pc_b_red}"
 else
     export _p_usercolour="${_p_colour_main}"
 fi
 
 _p_screenmux=""
-if ${_p_in_tmux}
-then
+if ${_p_in_tmux} ; then
     _p_screenmux="${_p_screenmux}[t]"
 fi
-if ${_p_in_screen}
-then
+if ${_p_in_screen} ; then
     _p_screenmux="${_p_screenmux}[s]"
 fi
 
 (( minRemainingWidth = 50 ))
 
-prompt_command () {
+function prompt_command {
     _p_retval=$? # capture the return value before you change it
-    if (( _p_retval == 0 ))
-    then
+    if (( _p_retval == 0 )) ; then
         # disappear the return value if it's zero
         _p_retval=""
     fi
 
     # set some variables to be displayed later
     _p_displayGit="$(_p_git)"
-    if ${_p_has_battery}
-    then
+    if ${_p_has_battery} ; then
         _p_displayPower="$(_p_powerconnected)$(_p_powerpercent)%"
     else
         _p_displayPower=""
@@ -73,7 +68,7 @@ prompt_command () {
     _p_dir="${PWD/${HOME}/${_p_tilde}}"
 }
 
-_p_xtermtitle # generates the _p_TITLEBAR variable
+_p_termtitle # generates the _p_TITLEBAR variable
 
 PROMPT_COMMAND=" prompt_command ; ${PROMPT_COMMAND} "
 
@@ -100,8 +95,7 @@ then
     echo -en \"${_p_colour_special}\${_p_displayGit}${_pc_nocolour}\"
     echo -en \"\n\"
     echo -en \"${_p_colour_main}${_p_screenmux}${_pc_nocolour}\"
-    if [ \"\${_p_displayPower}x\" != \"x\" ]
-    then
+    if [ \"\${_p_displayPower}x\" != \"x\" ] ; then
         echo -en \"${_p_colour_highlight}(${_pc_nocolour}\"
         echo -en \"${_p_colour_main}\${_p_displayPower}\"
         echo -en \"${_p_colour_highlight})${_pc_nocolour}\"
@@ -113,8 +107,7 @@ then
     echo -en \"${_pc_bg_gray}${_pc_b_red}\${_p_retval}\"
     echo -en \"${_pc_nocolour}\"
     echo -en \"\001\"
-    if (( _p_show_clock == 0 ))
-    then
+    if (( _p_show_clock == 0 )) ; then
         _p_topright_clock \"${_c_b_gray}\" \"${_c_b_purple}\"
     fi
     echo -en \"\002\"
@@ -127,8 +120,7 @@ else   # the one line version
     fi
     echo -en \"\002\"
     echo -en \"${_p_colour_main}${_p_screenmux}\"
-    if [ \"\${_p_displayPower}x\" != \"x\" ]
-    then
+    if [ \"\${_p_displayPower}x\" != \"x\" ] ; then
         echo -en \"${_p_colour_highlight}(${_pc_nocolour}\"
         echo -en \"${_p_colour_main}\${_p_displayPower}\"
         echo -en \"${_p_colour_highlight})${_pc_nocolour}\"
@@ -136,8 +128,7 @@ else   # the one line version
     if ! [ -w \"\${PWD}\" ]; then echo -en \"\${_pc_bg_red}\"; fi
     echo -en \"${_p_colour_main}\${_p_dir}\"
     echo -en \"${_pc_nocolour}\"
-    if [ \"\${_p_displayGit}x\" != \"x\" ]
-    then
+    if [ \"\${_p_displayGit}x\" != \"x\" ] ; then
         echo -en \"${_p_colour_highlight}|\"
         echo -en \"${_pc_nocolour}\"
         echo -en \"${_p_colour_special}\${_p_displayGit}\"

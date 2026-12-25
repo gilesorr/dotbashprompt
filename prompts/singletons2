@@ -28,7 +28,7 @@ echo "Requires:     git"
 
 # Get the components we need:
 source "${PROMPTDIR}/_p_colours" # get colours into the environment
-source "${PROMPTDIR}/directory/_p_xtermtitle"
+source "${PROMPTDIR}/directory/_p_termtitle"
 source "${PROMPTDIR}/directory/_p_git_status_only"
 source "${PROMPTDIR}/directory/_p_git_branch_only"
 source "${PROMPTDIR}/machine/_p_powerconnected"
@@ -42,7 +42,6 @@ prompt_command () {
         # disappear the return value if it's zero
         _p_retval=""
     fi
-    _p_xtermtitle # generates the _p_TITLEBAR variable
     if [[ "${_p_has_battery}" == "true" ]]
     then
         _p_displayPower="$(_p_powerconnected)$(_p_powerpercent) "
@@ -71,6 +70,7 @@ prompt_command () {
 }
 
 PROMPT_COMMAND=" prompt_command ; ${PROMPT_COMMAND} "
+_p_termtitle # generates the _p_TITLEBAR variable
 
 PS1=""
 PS1+="${_p_TITLEBAR}"

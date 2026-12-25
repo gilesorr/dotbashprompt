@@ -2,6 +2,7 @@
 # shebang is unnecessary, but helps vim identify the filetype
 
 # shellcheck disable=SC1090  # "Can't follow non-constant source."
+# shellcheck disable=SC1091
 # shellcheck disable=SC2154  # "referenced but not assigned"
 
 echo "Prompt Title: ycy256 - yellow-cyan-256-colours"
@@ -18,7 +19,7 @@ source "${PROMPTDIR}/machine/_p_powerconnected"
 source "${PROMPTDIR}/machine/_p_powerpercent"
 source "${PROMPTDIR}/machine/_p_loadcaret"
 source "${PROMPTDIR}/directory/_p_tildepwd"
-source "${PROMPTDIR}/directory/_p_xtermtitle"
+source "${PROMPTDIR}/directory/_p_termtitle"
 
 _p_yellow="\[\033[038;5;226m\]"
 _p_cyan="\[\033[038;5;051m\]"
@@ -29,7 +30,7 @@ else
     _p_usercolour="${_p_yellow}"
 fi
 
-_p_xtermtitle # generates the _p_TITLEBAR variable
+_p_termtitle # generates the _p_TITLEBAR variable
 
 prompt_command () {
     _p_retval=$? # capture the return value before you change it w/prompt

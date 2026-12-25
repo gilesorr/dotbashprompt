@@ -15,12 +15,12 @@ source "${PROMPTDIR}/_p_colours" # get colours into the environment
 source "${PROMPTDIR}/directory/_p_git"
 source "${PROMPTDIR}/session/_p_inother" # provides $_p_parentenv
 source "${PROMPTDIR}/machine/_p_loadcaret"
-source "${PROMPTDIR}/directory/_p_xtermtitle"
+source "${PROMPTDIR}/directory/_p_termtitle"
 
 _p_white="\[\033[038;5;255m\]"
 _p_orange="\[\033[038;5;202m\]"
 
-_p_xtermtitle # generates the _p_TITLEBAR variable
+_p_termtitle # generates the _p_TITLEBAR variable
 
 prompt_command () {
     _p_retval=$? # capture the return value before you change it w/prompt

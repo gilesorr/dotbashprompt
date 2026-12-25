@@ -19,7 +19,7 @@ echo "Requires:     git"
 
 # Get the components we need:
 source "${PROMPTDIR}/_p_colours" # get colours into the environment
-source "${PROMPTDIR}/directory/_p_xtermtitle"
+source "${PROMPTDIR}/directory/_p_termtitle"
 source "${PROMPTDIR}/directory/_p_git_branch_only"
 source "${PROMPTDIR}/directory/_p_git_status_only"
 source "${PROMPTDIR}/directory/_p_tildepwd"
@@ -45,13 +45,13 @@ prompt_command () {
         # disappear the return value if it's zero
         _p_retval=""
     fi
-    _p_xtermtitle # generates the _p_TITLEBAR variable
 
     # Fill after_text with the number of CPUs and the load
     after_text="[${threadcount}]$(_p_load3)"
 }
 
 PROMPT_COMMAND=" prompt_command ; ${PROMPT_COMMAND} "
+_p_termtitle # generates the _p_TITLEBAR variable
 
 PS1=""
 if [ "${_p_in_tmux}" == "true" ]

@@ -15,15 +15,11 @@ echo "Requires:     git"
 source "${PROMPTDIR}/_p_colours" # get colours into the environment
 source "${PROMPTDIR}/directory/_p_git"
 source "${PROMPTDIR}/directory/_p_colourslashpwd"
-source "${PROMPTDIR}/directory/_p_xtermtitle"
+source "${PROMPTDIR}/directory/_p_termtitle"
 source "${PROMPTDIR}/machine/_p_powerconnected"
 source "${PROMPTDIR}/machine/_p_powerpercent"
 
-prompt_command () {
-    _p_xtermtitle # generates the _p_TITLEBAR variable
-}
-
-PROMPT_COMMAND=" prompt_command ; ${PROMPT_COMMAND} "
+_p_termtitle # generates the _p_TITLEBAR variable
 
 PS1=""
 PS1+="${_p_TITLEBAR}"

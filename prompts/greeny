@@ -18,10 +18,10 @@ source "${PROMPTDIR}/_p_colours" # get colours into the environment
 source "${PROMPTDIR}/machine/_p_shorttty"
 source "${PROMPTDIR}/machine/_p_df_sl"
 source "${PROMPTDIR}/directory/_p_git"
-source "${PROMPTDIR}/directory/_p_xtermtitle"
+source "${PROMPTDIR}/directory/_p_termtitle"
 source "${PROMPTDIR}/directory/_p_tildepwd"
 
-_p_xtermtitle # generates the _p_TITLEBAR variable
+_p_termtitle # generates the _p_TITLEBAR variable
 
 prompt_command () {
     _p_retval=$? # capture the return value before you change it

@@ -20,23 +20,21 @@ source "${PROMPTDIR}/machine/_p_powerpercent"
 source "${PROMPTDIR}/session/_p_inother" # provides $_p_parentenv
 source "${PROMPTDIR}/machine/_p_loadcaret"
 source "${PROMPTDIR}/directory/_p_tildepwd"
-source "${PROMPTDIR}/directory/_p_xtermtitle"
+source "${PROMPTDIR}/directory/_p_termtitle"
 
 _p_pink="\[\033[038;5;201m\]"
 _p_white="\[\033[038;5;229m\]"
-if (( UID == 0 ))
-then
+if (( UID == 0 )) ; then
     _p_usercolour="${_pc_b_red}"
 else
     _p_usercolour="${_p_pink}"
 fi
 
-_p_xtermtitle # generates the _p_TITLEBAR variable
+_p_termtitle # generates the _p_TITLEBAR variable
 
-prompt_command () {
+function prompt_command {
     _p_retval=$? # capture the return value before you change it w/prompt
-    if (( _p_retval == 0 ))
-    then
+    if (( _p_retval == 0 )) ; then
         # disappear the return value if it's zero
         _p_retval=""
     fi
@@ -65,8 +63,7 @@ PS1+="${_p_pink}"
 # add indicators if in tmux, screen, etc.:
 ${_p_parentenv}
 # add battery indicator (if we have one):
-if ${_p_has_battery}
-then
+if ${_p_has_battery} ; then
     PS1+="\$(_p_powerconnected)\$(_p_powerpercent)% "
 fi
 PS1+="${_pc_nocolour}"

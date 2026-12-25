@@ -36,21 +36,19 @@ source "${PROMPTDIR}/directory/_p_numhiddendirs"
 source "${PROMPTDIR}/directory/_p_numalllinks"
 source "${PROMPTDIR}/directory/_p_numalldevices"
 source "${PROMPTDIR}/directory/_p_statbytesum"
-source "${PROMPTDIR}/directory/_p_xtermtitle"
+source "${PROMPTDIR}/directory/_p_termtitle"
 
-if (( UID == 0 ))
-then
+if (( UID == 0 )) ; then
     _p_usercolour="${_pc_b_red}"
 else
     _p_usercolour="${_pc_b_gray}"
 fi
 
-_p_xtermtitle # generates the _p_TITLEBAR variable
+_p_termtitle # generates the _p_TITLEBAR variable
 
-prompt_command () {
+function prompt_command {
     _p_retval=$? # capture the return value before you change it w/prompt
-    if (( _p_retval == 0 ))
-    then
+    if (( _p_retval == 0 )) ; then
         # disappear the return value if it's zero
         _p_retval=""
     fi
@@ -64,16 +62,14 @@ PROMPT_COMMAND=" prompt_command ; ${PROMPT_COMMAND} "
 # Going to have to do Colour Settings for file types by the OS ...
 #
 # This is a do-once setting, doesn't need to be done for every prompt.
-if [ "${_p_os}" == "Darwin" ]
-then
+if [ "${_p_os}" == "Darwin" ] ; then
     # character devices on Mac are blue FG, yellow BG
     # block     devices on Mac are blue FG, cyan   BG
     # Going with "character" as it's more common ...
     # This didn't work:
     _p_device_colour="${_p_b_blue}${_p_bg_yellow}"
     _p_link_colour="${_pc_b_purple}"
-elif [ "${_p_os}" == "Linux" ]
-then
+elif [ "${_p_os}" == "Linux" ] ; then
     _p_device_colour="${_pc_b_yellow}"
     _p_link_colour="${_pc_b_cyan}"
 else
@@ -82,7 +78,7 @@ else
     _p_link_colour="${_pc_b_cyan}"
 fi
 
-_p_showobj () {
+function _p_showobj {
     # takes two params (whole numbers, no negatives), outputs "x.y":
     #   - initially this was number of visible and hidden files
     #   - x and y value are only echoed if they're non-zero
@@ -91,16 +87,13 @@ _p_showobj () {
     #
     _p_vis=${1}
     _p_hid=${2}
-    if (( _p_vis > 0 ))
-    then
+    if (( _p_vis > 0 )) ; then
         echo -n "${_p_vis}"
     fi
-    if (( _p_hid > 0 ))
-    then
+    if (( _p_hid > 0 )) ; then
         echo -n ".${_p_hid}"
     fi
-    if (( $(( _p_vis + _p_hid )) > 0 ))
-    then
+    if (( $(( _p_vis + _p_hid )) > 0 )) ; then
         echo -n " "
     fi
 }
@@ -150,8 +143,7 @@ PS1+="${_pc_nocolour} "
 
 # EPHEMERAL -
 
-if $wantsEphemera
-then
+if $wantsEphemera ; then
 PS1+="\[\$(
     tput sc
     echo -en \"   ${_c_darkgray}\$(_p_df_sl)  \$(date +%m-%d-%H%M)${_c_nocolour}\"

@@ -20,7 +20,7 @@ echo "Requires:     nothing"
 # Get the components we need:
 source "${PROMPTDIR}/_p_colours" # get colours into the environment
 
-stripColours () {
+function stripColours {
     # This function attempts to strip out the various colour codes inserted
     # into prompts so we can check the string without the colours.
     #
@@ -57,7 +57,7 @@ c4="${_pc_bg_gray}${_pc_blue}"
 c5="${_pc_b_yellow}"
 c6="${_p_orange}"
 
-prompt_command () {
+function prompt_command {
     #dir=$(echo $PWD | sed "s#$HOME#~#")
     dir="${PWD/${HOME}/\~}"
     prompt_string="${c6}----[ ${c2}(${c3}\!${c2}) ${c4}${USER}${_pc_nocolour} ${c5}${HOSTNAME%%.*}${_pc_nocolour}:${c5}$dir ${_pc_nocolour}${c6}]"
