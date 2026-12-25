@@ -1,6 +1,7 @@
 #!/bin/bash
 # shebang is unnecessary, but helps vim identify the filetype
 # shellcheck disable=SC1090  # Can't follow non-constant source.
+# shellcheck disable=SC1091  # "<file> was not specified as input"
 # shellcheck disable=SC2154  # VAR is referenced but not assigned.
 
 echo "Prompt Title: flame v1"

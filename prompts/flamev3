@@ -20,6 +20,7 @@ _p_256warning
 source "${PROMPTDIR}/_p_colours" # get colours into the environment
 source "${PROMPTDIR}/directory/_p_git_branch_only"
 source "${PROMPTDIR}/directory/_p_git_status_only"
+source "${PROMPTDIR}/directory/_p_termtitle"
 source "${PROMPTDIR}/machine/_p_powerconnected"
 source "${PROMPTDIR}/machine/_p_powerpercent"
 source "${PROMPTDIR}/machine/_p_threadload"
@@ -32,6 +33,8 @@ _p_yellow="\[\033[038;5;226m\]"
 # The shade of gray used for the top line semi-ephemeral information:
 _p_semiephem="\[\033[038;5;243m\]"
 _p_nocolour="\[\033[0m\]"
+
+_p_termtitle # generates the _p_TITLEBAR variable
 
 prompt_command () {
     _p_retval=$? # capture the return value before you change it w/prompt
