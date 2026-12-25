@@ -16,16 +16,21 @@ echo "Requires:     git"
 source "${PROMPTDIR}/_p_colours" # get colours into the environment
 source "${PROMPTDIR}/machine/_p_powerconnected"
 source "${PROMPTDIR}/machine/_p_powerpercent"
-source "${PROMPTDIR}/directory/_p_xtermtitle"
+source "${PROMPTDIR}/directory/_p_termtitle"
 source "${PROMPTDIR}/directory/_p_git"
 source "${PROMPTDIR}/directory/_p_tildepwd"
 
-_p_xtermtitle # generates the _p_TITLEBAR variable
+_p_termtitle # generates the _p_TITLEBAR variable
 
-prompt_command () {
+if ${_p_uid0} ; then
+    export _p_usercolour="${_pc_b_red}"
+else
+    export _p_usercolour="${_pc_b_purple}"
+fi
+
+function prompt_command {
     _p_retval=$? # capture the return value before you change it
-    if (( _p_retval == 0 ))
-    then
+    if (( _p_retval == 0 )) ; then
         # disappear the return value if it's zero
         _p_retval=""
     fi
@@ -34,12 +39,10 @@ prompt_command () {
 PROMPT_COMMAND=" prompt_command ; ${PROMPT_COMMAND} "
 
 PS1=""
-if [ "${_p_in_tmux}" == "true" ]
-then
+if [ "${_p_in_tmux}" == "true" ] ; then
     PS1+="[t]"
 fi
-if [ "${_p_in_screen}" == "true" ]
-then
+if [ "${_p_in_screen}" == "true" ] ; then
     PS1+="[s]"
 fi
 PS1+="${_p_TITLEBAR}"
@@ -55,17 +58,19 @@ PS1+="${_pc_b_yellow}"
 PS1+="\$(_p_git)"
 PS1+="${_pc_nocolour}"
 PS1+="\n"                           # newline
-PS1+="${_pc_b_cyan}"
-PS1+="["
-PS1+="${_pc_b_purple}"
-PS1+="\$(_p_powerconnected)"
-PS1+="\$(_p_powerpercent)"
-PS1+="%"
-PS1+="${_pc_b_cyan}"
-PS1+="]"
-PS1+="${_pc_nocolour}"
-PS1+=" "
-PS1+="${_pc_b_purple}"
+if ${_p_has_battery} ; then
+    PS1+="${_pc_b_cyan}"
+    PS1+="["
+    PS1+="${_pc_b_purple}"
+    PS1+="\$(_p_powerconnected)"
+    PS1+="\$(_p_powerpercent)"
+    PS1+="%"
+    PS1+="${_pc_b_cyan}"
+    PS1+="]"
+    PS1+="${_pc_nocolour}"
+    PS1+=" "
+fi
+PS1+="${_p_usercolour}"
 PS1+="\u"
 PS1+="${_pc_b_cyan}"
 PS1+="@"
