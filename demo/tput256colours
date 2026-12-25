@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+#
+#   Filename:      tput256colours
+#   Created:       2026-05-07
+#   Purpose:       Show 256 colours for `tput`
+#   Source: https://unix.stackexchange.com/questions/269077/tput-setaf-color-table-how-to-determine-color-codes#438357
+
+set -euo pipefail
+
+for c in {0..255} ; do
+    tput setaf "$c"
+    tput setaf "$c" | cat --show-nonprinting
+    echo " = $c"
+done | column
+
