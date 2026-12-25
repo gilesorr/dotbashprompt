@@ -34,14 +34,12 @@ export bg_gray='\001\033[47m\002'
 export darkgray='\033[38;5;008m'
 export nocolour='\001\033[0;0m\002'
 
-if ( command uname -a | command grep Darwin > /dev/null )
-then
+if ( command uname -a | command grep Darwin > /dev/null ) ; then
     _p_os="Darwin"
     export _p_os
     _p_numthreads=$(sysctl -n hw.ncpu)
     export _p_numthreads
-elif ( command uname -a | command grep Linux > /dev/null )
-then
+elif ( command uname -a | command grep Linux > /dev/null ) ; then
     _p_os="Linux"
     export _p_os
     _p_numthreads=$(lscpu | grep '^CPU(s):' | awk '{ print $NF }')
@@ -50,32 +48,27 @@ else
     export _p_os="?"
 fi
 
-_p_loadcaret () {
+function _p_loadcaret {
     load="$(command uptime | command awk '{print $(NF-2)}' | command tr -d ",")"
     percentload="$(command echo -e "scale=0 ; ${load}*100/${_p_numthreads}" | command bc)"
-    if (( percentload > HIGHLOAD ))
-    then
+    if (( percentload > HIGHLOAD )) ; then
         _p_loadcaret_color="${bgred}"
-    elif (( percentload > MEDIUMLOAD ))
-    then
+    elif (( percentload > MEDIUMLOAD )) ; then
         _p_loadcaret_color="${bgyellow}"
     else
         _p_loadcaret_color=""
     fi
 
-    if [ -n "${_p_loadcaret_color}" ]
-    then
+    if [ -n "${_p_loadcaret_color}" ] ; then
         echo -e "${_p_loadcaret_color}^${_pc_nocolour}"
     fi
 }
 
-_p_threadcount() {
+function _p_threadcount {
     # shellcheck disable=SC2154  # "referenced but not assigned"
-    if [ "${_p_os}" == "Linux" ]
-    then
+    if [ "${_p_os}" == "Linux" ] ; then
         numCPUs="$(grep -c 'siblings' /proc/cpuinfo)"
-    elif [ "${_p_os}" == "Darwin" ]
-    then
+    elif [ "${_p_os}" == "Darwin" ] ; then
         # this method valid Monterey / 2022-02
         numCPUs="$(sysctl -n hw.ncpu)"
     else
@@ -84,13 +77,11 @@ _p_threadcount() {
     echo -n "${numCPUs}"
 }
 
-_p_df_percent() {
+function _p_df_percent {
     # shellcheck disable=SC2154  # "referenced but not assigned"
-    if [ "${_p_os}" == "Linux" ]
-    then
+    if [ "${_p_os}" == "Linux" ] ; then
         # finds all local mount-points and shows their percent use in parens
-        while read -r mountpoint
-        do
+        while read -r mountpoint ; do
             echo -n "($( df --output=pcent "${mountpoint}" | tail -n +2 | tr -d " " ))"
         done < <(command lsblk --output MOUNTPOINT --noheadings | command grep -v '^$' | command grep -v '[SWAP]' | command grep -v '^/snap/' )
     elif [ "${_p_os}" == "Darwin" ]
@@ -101,7 +92,7 @@ _p_df_percent() {
     fi
 }
 
-_p_load() {
+function _p_load {
     command uptime | command awk '{print $(NF-2)}' | command tr -d ","
 }
 
@@ -111,8 +102,7 @@ case ${TERM} in
         # the second "\u@\h:\w" is goes into the XTerm Title Bar
         # shellcheck disable=SC1117 #  Backslash is literal in ...
         export _p_TITLEBAR="\[\033]1;\u@\h\007\033]2;\u@\h:\w\007\]"
-        if [ "$(command uname -a | command grep Darwin > /dev/null ; echo $?)" == "0" ]
-        then
+        if [ "$(command uname -a | command grep Darwin > /dev/null ; echo $?)" == "0" ] ; then
             # Macs don't understand the "Icon Title":
             # shellcheck disable=SC1117 #  Backslash is literal in ...
             export _p_TITLEBAR="\[\033]0;\u@\h:\w\007\]"
@@ -123,10 +113,9 @@ case ${TERM} in
         ;;
 esac
 
-prompt_command () {
+function prompt_command {
     _p_retval=$? # capture the return value before you change it
-    if (( _p_retval == 0 ))
-    then
+    if (( _p_retval == 0 )) ; then
         # disappear the return value if it's zero
         _p_retval=""
     fi
@@ -149,21 +138,18 @@ PS1+="${green}\$(if command svn info   >/dev/null 2>&1; then echo '(svn)'; fi)"
 PS1+="\n"
 PS1+="${bgred} ${black}${bgred}${nocolour} "
 num_batteries=$(command ls -1d /sys/class/power_supply/BAT* 2>/dev/null | command wc -l)
-if (( num_batteries > 0 ))
-then
+if (( num_batteries > 0 )) ; then
     PS1+="\$(cat /sys/class/power_supply/BAT?/capacity)% "
 fi
 PS1+="${bg_gray}${red}\${_p_retval}${nocolour}"
-if ! "${wantsEphemera}"
-then
+if ! "${wantsEphemera}" ; then
     PS1+="\$(_p_loadcaret)"
 fi
 PS1+="\\\$ "
 
 # EPHEMERAL - borrowed from hl-hostname2
 
-if ${wantsEphemera}
-then
+if ${wantsEphemera} ; then
 PS1+="\[\$(
     tput sc
     echo -en \"        ${darkgray}[\$(_p_threadcount)] \$(_p_load) \$(_p_df_percent)\"

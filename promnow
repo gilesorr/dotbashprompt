@@ -31,7 +31,7 @@ export PROMPTDIR="${HOME}/.bashprompt"
 _pn_dir="${PROMPTDIR}/prompts"
 export _pn_dir
 
-_promnow () {
+function _promnow {
     local cur="${2}"
     local _cur compreply
     _cur="${_pn_dir}/${cur}"
@@ -43,20 +43,18 @@ complete -F _promnow promnow
 
 # as this isn't called directly by the user, give it a name that won't
 # clutter the user's name space (as much - originally "promnow_help").
-_promnow_help () {
+function _promnow_help {
     echo "promnow <PROMPTNAME>"
     echo "You must supply a single prompt name."
     echo "Available prompts are:"
     ls "${PROMPTDIR}/prompts/"
-    if [ -n "${_p_NAME}" ]
-    then
+    if [ -n "${_p_NAME}" ] ; then
         echo "    You are currently using the '${_p_NAME}' prompt."
     fi
 }
 
-_promnow_setup () {
-    if (( UID == 0 ))
-    then
+function _promnow_setup {
+    if (( UID == 0 )) ; then
         export _p_uid0=true
     else
         export _p_uid0=false
@@ -65,25 +63,21 @@ _promnow_setup () {
     export _p_has_battery=false
     export _p_os="?"
     # set _p_os to string "Darwin" or "Linux"
-    if ( command uname -a | command grep Darwin > /dev/null )
-    then
+    if ( command uname -a | command grep Darwin > /dev/null ) ; then
         export _p_os="Darwin"
         ######################### Darwin Battery(s) check #####################
-        if command ioreg -l | command grep Capacity >/dev/null
-        then
+        if command ioreg -l | command grep Capacity >/dev/null ; then
             export _p_has_battery=true
         fi
         ######################## Darwin Thread check ##########################
         # this is LOGICAL cores, ie. threads:
         _p_numthreads=$(sysctl -n hw.ncpu)
         export _p_numthreads
-    elif ( command uname -a | command grep Linux > /dev/null )
-    then
+    elif ( command uname -a | command grep Linux > /dev/null ) ; then
         export _p_os="Linux"
         #########################  Linux Battery(s) check #####################
         num_batteries=$(command ls -1d /sys/class/power_supply/BAT* 2>/dev/null | command wc -l)
-        if (( num_batteries > 0 ))
-        then
+        if (( num_batteries > 0 )) ; then
             export _p_has_battery=true
         fi
         ######################## Linux Thread check ###########################
@@ -93,52 +87,48 @@ _promnow_setup () {
     fi
     ####################### Raspberry Pi check ################################
     export _p_is_pi=false
-    if grep -q Raspberry /proc/cpuinfo
-    then
-        export _p_is_pi=true
+    if [ -f /proc/cpuinfo ] ; then
+        if grep -q Raspberry /proc/cpuinfo ; then
+            export _p_is_pi=true
+        fi
     fi
     ####################### tmux check ########################################
     export _p_in_tmux=false
     # on one Linux machine 'which tmux' error was stdout, on another stderr!:
-    if command -v tmux > /dev/null 2>&1
-    then # tmux is installed
-        if [[ "${TMUX}" =~ "tmux" ]]
-        then
+    # if tmux is installed
+    if command -v tmux > /dev/null 2>&1 ; then
+        if [[ "${TMUX}" =~ "tmux" ]] ; then
             export _p_in_tmux=true
         fi
     fi
     ####################### screen check ######################################
     export _p_in_screen=false
-    if command -v screen > /dev/null 2>&1
-    then # screen is installed
+    # if screen is installed
+    if command -v screen > /dev/null 2>&1 ; then
         # screen sometime (Mac?) sets TERM, sometimes (Fedora) sets TERMCAP
         # ... but tmux will sometimes set TERM to "screen" so we have to do
         # a lot of checking.
-        if [[ "${TERM}" =~ "screen" ]] || [[ "${TERMCAP}" =~ "screen" ]] && [[ "${TMUX}x" == "x" ]]
-        then
+        if [[ "${TERM}" =~ "screen" ]] || [[ "${TERMCAP}" =~ "screen" ]] && [[ "${TMUX}x" == "x" ]] ; then
             export _p_in_screen=true
         fi
     fi
     ####################### typescript check ###################################
     export _p_in_typescript=false
-    if command -v script > /dev/null 2>&1
-    then # script is installed
-        if [[ "${SCRIPT}" =~ "script" ]]
-        then
+    # if script is installed
+    if command -v script > /dev/null 2>&1 ; then
+        if [[ "${SCRIPT}" =~ "script" ]] ; then
             export _p_in_typescript=true
         fi
     fi
     ####################### ssh check #########################################
     # Not checking to see if it's installed ...
     export _p_in_ssh=false
-    if [ -n "$SSH_CLIENT" ]
-    then
+    if [ -n "$SSH_CLIENT" ] ; then
         export _p_in_ssh=true
     fi
     ####################### shell inside NeoVim check #########################
     export _p_in_nvim=false
-    if [ -n "${NVIM}" ] || [ -n "${NVIM_INDICATOR}" ] || [ -n "${NVIM_LISTEN_ADDRESS}" ]
-    then
+    if [ -n "${NVIM}" ] || [ -n "${NVIM_INDICATOR}" ] || [ -n "${NVIM_LISTEN_ADDRESS}" ] ; then
         export _p_in_nvim=true
     fi
 }
@@ -147,12 +137,10 @@ _promnow_setup () {
 # bit):
 _promnow_setup ; unset _promnow_setup
 
-promnow () {
-    if (( $# == 1 ))
-    then
+function promnow {
+    if (( $# == 1 )) ; then
         promfullname="${PROMPTDIR}/prompts/${1}"
-        if [ -e "${promfullname}" ]
-        then
+        if [ -e "${promfullname}" ] ; then
             # replace any occurrences of 'prompt_command' with a no-op:
             PROMPT_COMMAND="${PROMPT_COMMAND//prompt_command/:}"
             # clean up further by getting rid of extra ": ;" sets:
