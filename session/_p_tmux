@@ -8,9 +8,9 @@
 # Happily, tmux sets its own environment variable (TMUX) that's easy to
 # detect.  Unfortunately, it also sets the SCREEN env variable.
 
-_p_tmux () {
-    if (( $(command -v tmux > /dev/null 2>&1 ; echo $?) == 0 ))
-    then # tmux is installed
+function _p_tmux {
+    # tmux is installed
+    if (( $(command -v tmux > /dev/null 2>&1 ; echo $?) == 0 )) ; then
         # if tmux isn't running, dump the error, otherwise count unattached
         # sessions:
         _p_detached_tmuxs="$(command tmux ls 2> /dev/null | command grep -v attached | command wc -l)"

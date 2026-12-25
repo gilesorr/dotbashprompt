@@ -6,9 +6,8 @@
 # change during a session, 'promnow' can't set it for the session.
 #
 
-_p_ssh () {
-    if [ -n "$SSH_CLIENT" ]
-    then
+function _p_ssh {
+    if [[ -n "$SSH_CLIENT" ]] ; then
         echo "ssh"
     fi
 }

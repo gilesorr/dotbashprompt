@@ -8,9 +8,9 @@
 # screen sets its own env variable (SCREEN), which is easy to detect.
 # Unfortunately, tmux sets this too ...
 
-_p_screen () {
-    if (( $(command -v screen > /dev/null 2>&1 ; echo $?) == 0 ))
-    then # screen is installed
+function _p_screen {
+    # screen is installed
+    if (( $(command -v screen > /dev/null 2>&1 ; echo $?) == 0 )) ; then
         # Thanks to Jasper Boot for this one:
         _p_detached_screens=$(command screen -ls | command grep -c Detach )
         export _p_detached_screens
