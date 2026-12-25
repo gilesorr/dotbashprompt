@@ -1,0 +1,28 @@
+#!/bin/bash
+#
+# "_xtermtitle" is a misnomer born of using `xterm` at the time.  I should
+# get around to refactoring this to _p_termtitle ...
+#
+# 2026-05: tested and seem to work okay:
+#   - added `st-256color` for Suckless Tools's Simple Terminal
+#   - added `alacritty`
+#
+# This only needs to be done once per session, ie. call it outside the
+# PS1 string and then use the _p_TITLEBAR variable in the PS1.
+function _p_termtitle {
+    case ${TERM} in
+        xterm*|rxvt*|st-256color|alacritty)
+            # the first "\u@\h" is the Icon Title
+            # the second "\u@\h:\w" goes into the XTerm Title Bar
+            export _p_TITLEBAR="\[\033]1;\u@\h\007\033]2;\u@\h:\w (\${COLUMNS}x\${LINES})\007\]"
+            if [ "${_p_os}" == "Darwin" ] ; then
+                # Macs don't understand the "Icon Title":
+                export _p_TITLEBAR="\[\033]0;\u@\h:\w\007\]"
+            fi
+            ;;
+        *)
+            export _p_TITLEBAR=""
+            ;;
+    esac
+}
+
