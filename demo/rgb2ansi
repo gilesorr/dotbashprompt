@@ -25,19 +25,18 @@
 # 0<->5 seems obvious, but 2<->3 provides very little contrast and is not
 # obvious.
 
-RGBcolor () {
+function RGBcolor {
     # This zero-pads ...
     integer="$(echo "16 + $1 * 36 + $2 * 6 + $3" | bc)"
     # don't have to check for single digit numbers as colours start at 16
-    if [ ${#integer} -eq 2 ]
-    then
+    if [ ${#integer} -eq 2 ] ; then
         echo "0${integer}"
     else
         echo "${integer}"
     fi
 }
 
-contrastingorig () {
+function contrastingorig {
     # 0<->5, 1<->4, 2<->3
     case $1 in
         0) echo 5;;
@@ -49,7 +48,7 @@ contrastingorig () {
     esac
 }
 
-contrastingv2 () {
+function contrastingv2 {
     # 0<->5, 1<->3, 2<->4
     # somewhat more readable, probably less "correct"
     case $1 in
@@ -62,7 +61,7 @@ contrastingv2 () {
     esac
 }
 
-contrasting () {
+function contrasting {
     # 0<->3, 1<->4, 2<->5 ... the offset version
     # somewhat more readable, probably less "correct"
     case $1 in
@@ -98,12 +97,9 @@ foreground, in this case 049.
 
 EOF
 
-for red in {0..5}
-do
-    for green in {0..5}
-    do
-        for blue in {0..5}
-        do
+for red in {0..5} ; do
+    for green in {0..5} ; do
+        for blue in {0..5} ; do
             bg="$(RGBcolor "${red}" "${green}" "${blue}")"
             fg="$(RGBcolor "$(contrasting "${red}")" "$(contrasting "${green}")" "$(contrasting "${blue}")")"
             echo -en "\\033[1;38;5;${fg};48;5;${bg}m${red}-${green}-${blue}:${fg}/${bg}\\033[0m"

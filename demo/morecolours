@@ -4,15 +4,15 @@
 # which says this is about tput colours ... which it doesn't (directly)
 # use.
 
-bgcolour() {
-    for c; do
+function bgcolour {
+    for c ; do
         printf '\e[48;5;%dm %03d ' "${c}" "${c}"
     done
     printf '\e[0m \n'
 }
 
-fgcolour() {
-    for c; do
+function fgcolour {
+    for c ; do
         printf '\e[38;5;%dm %03d ' "${c}" "${c}"
     done
     printf '\e[0m \n'
@@ -24,7 +24,7 @@ bgcolour {0..15}
 fgcolour {0..15}
 echo ""
 echo "More than 16 colours (fine on Mac, Fedora, probably breaks on default Debian):"
-for ((i=0;i<6;i++)); do
+for ((i=0;i<6;i++)) ; do
     bgcolour $(seq $((i*36+16)) $((i*36+27)))
     fgcolour $(seq $((i*36+16)) $((i*36+27)))
     bgcolour $(seq $((i*36+28)) $((i*36+39)))
