@@ -10,7 +10,7 @@
 #
 # I would STRONGLY discourage you using this.  You won't like the results.
 
-_p_svn_status_only () {
+function _p_svn_status_only {
     command svn status 2> /dev/null | sed 's/\(.\).*/\1/' | sort | uniq | awk '{ ORS="" } { print $1 }'
 }
 

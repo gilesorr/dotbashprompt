@@ -4,11 +4,10 @@
 # recommends the printf in awk to compensate for bad behaviour of some
 # (older?) awks above the 2G mark (2^31).
 
-_p_statbytesum () {
+function _p_statbytesum {
     (( _p_scale=1 ))      # number of digits after the decimal place
 
-    if [ "${_p_os}" == "Darwin" ]
-    then
+    if [[ "${_p_os}" == "Darwin" ]] ; then
         TotalBytes=$(command find . -maxdepth 1 -type f -print | command xargs stat -f "%z" | command awk '{s+=$1} END {printf "%.0f", s}')
     else
         # known to work for Linux, not tested on other OSes
@@ -22,16 +21,16 @@ _p_statbytesum () {
     # The if...fi's give a more specific output in byte, kilobyte, megabyte,
     # gigabyte, terabyte
 
-    if (( TotalBytes < 1024 )); then
+    if (( TotalBytes < 1024 )) ; then
         TotalSize="${TotalBytes}"
         suffix="B"
-    elif (( TotalBytes < 1048576 )); then
+    elif (( TotalBytes < 1048576 )) ; then
         TotalSize=$(echo -e "scale=${_p_scale} ; ${TotalBytes}/1024" | command bc)
         suffix="KiB"
-    elif (( TotalBytes < 1073741824 )); then
+    elif (( TotalBytes < 1073741824 )) ; then
         TotalSize=$(echo -e "scale=${_p_scale} ; ${TotalBytes}/1048576" | command bc)
         suffix="MiB"
-    elif (( TotalBytes < 1099511627776 )); then
+    elif (( TotalBytes < 1099511627776 )) ; then
         TotalSize=$(echo -e "scale=${_p_scale} ; ${TotalBytes}/1073741824" | command bc)
         suffix="GiB"
     else

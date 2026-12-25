@@ -1,7 +1,6 @@
 #!/bin/bash
 
-if isMac > /dev/null
-then
+if isMac > /dev/null ; then
     # Mac's default 'readlink' doesn't support '-f' which we need.
     # requires 'brew install coreutils':
     _p_readlink="/usr/local/bin/greadlink"
@@ -12,7 +11,7 @@ else
     _p_readlink="readlink"
 fi
 
-_p_svn_branch_only () {
+function _p_svn_branch_only {
     # get the relative URL:
     relativeURL="$(command svn info --show-item relative-url 2> /dev/null)"
     # get the working copy root:
@@ -20,8 +19,8 @@ _p_svn_branch_only () {
     # get real path to current directory:
     curDir="$(command "${_p_readlink}" -f "${PWD}")"
     # remove the wcroot from the beginning of PWD
-    svnPath="${curDir#${wcroot}}"
+    svnPath="${curDir#"${wcroot}"}"
 
-    echo -n "${relativeURL%${svnPath}}"
+    echo -n "${relativeURL%"${svnPath}"}"
 }
 

@@ -20,7 +20,7 @@
 #   digits, but it lies).  Tried a variety of work-arounds, none fixed the
 #   problem - so back to looping.
 
-_p_colourslashpwd_internal () {
+function _p_colourslashpwd_internal {
     # accepts and prints directory with coloured slashes AFTER
     # lead-in substitution
 
@@ -30,10 +30,8 @@ _p_colourslashpwd_internal () {
     ORIGIFS=${IFS}
     IFS=$(echo -en "\n\b")
     # replace all slashes with the new IFS:
-    for dir in $(echo -n "${_p_newpwd//\//${IFS}}")
-    do
-        if [ "${dir}x" == "x" ]
-        then
+    for dir in $(echo -n "${_p_newpwd//\//${IFS}}") ; do
+        if [ "${dir}x" == "x" ] ; then
             # this is necessitated by the leading slash, which is
             # substituted and creates an empty leader.  It was this or
             # strip the leading slash and neither is pretty.
@@ -51,17 +49,14 @@ _p_colourslashpwd_internal () {
     IFS=$ORIGIFS
 }
 
-_p_colourslashpwd () {
+function _p_colourslashpwd {
     # indication that a truncation has occurred:
     local trunc_symbol="..."
-    if (( $# == 3 ))
-    then
+    if (( $# == 3 )) ; then
         _p_newpwd="${PWD}"
         _p_colourslashpwd_internal "${1}" "${2}" "${3}"
-    elif (( $# == 4 ))
-    then
-        if (( ${#PWD} > ${4} ))
-        then
+    elif (( $# == 4 )) ; then
+        if (( ${#PWD} > ${4} )) ; then
             local pwdoffset=$(( ${#PWD} - ${4} + ${#trunc_symbol} ))
             echo -en "${trunc_symbol}"
             _p_newpwd="${PWD:${pwdoffset}}"

@@ -12,22 +12,19 @@
 # added '[ -r "${PWD}" ]' which checks if the directory is still readable.
 # (In this context '[ -r . ]' is NOT the same.)
 
-_p_git_status_only () {
+function _p_git_status_only {
     # don't run in a non-git environment
-    if ! git diff > /dev/null 2> /dev/null
-    then
+    if ! git diff > /dev/null 2> /dev/null ; then
         return 0
     fi
 
     command git diff --no-ext-diff --quiet --exit-code &>/dev/null
-    if (( $? == 128 )) && [ -r "${PWD}" ]
-    then
+    if (( $? == 128 )) && [[ -r "${PWD}" ]] ; then
         echo -n "(bare)"
     fi
     status="$(command git status 2> /dev/null)"
     upstream="$(echo "${status}" | command grep 'Your branch')"
-    if [ "${upstream}x" != "x" ]
-    then
+    if [[ "${upstream}x" != "x" ]] ; then
         # we appear to have an origin
 
         # This has been replaced by $changecount:
@@ -46,39 +43,31 @@ _p_git_status_only () {
     _p_git_untrack=$( echo "${status}"   | command grep "ntrack"          -q ; echo $?)
     _p_git_staged=$(  echo "${status}"   | command grep "to be committed" -q ; echo $?)
     _p_git_stashed=1
-    if command git status >/dev/null 2>&1 && [ "$(git stash list | wc -l)" -ne 0 ]
-    then
+    if command git status >/dev/null 2>&1 && [ "$(git stash list | wc -l)" -ne 0 ] ; then
         _p_git_stashed=0
     fi
     # ------------------------------------------------------------------
     changecount=$(git diff --numstat --pretty="%H" | awk 'NF==3 {plus+=$1; minus+=$2} END {printf("+%d-%d\n", plus, minus)}')
     # This replaces _p_git_modified:
-    if ! [ "${changecount}" == "+0-0" ]
-    then
+    if ! [[ "${changecount}" == "+0-0" ]] ; then
         echo -n "${changecount}"
     fi
-    if (( _p_git_ahead == 0 ))
-    then
+    if (( _p_git_ahead == 0 )) ; then
         echo -n "^"
     fi
-    if (( _p_git_behind == 0 ))
-    then
+    if (( _p_git_behind == 0 )) ; then
         echo -n "v"
     fi
-    if (( _p_git_diverged == 0 ))
-    then
+    if (( _p_git_diverged == 0 )) ; then
         echo -n "^v"
     fi
-    if (( _p_git_untrack == 0 ))
-    then
+    if (( _p_git_untrack == 0 )) ; then
         echo -n "+"
     fi
-    if (( _p_git_staged == 0 ))
-    then
+    if (( _p_git_staged == 0 )) ; then
         echo -n "_"
     fi
-    if (( _p_git_stashed == 0 ))
-    then
+    if (( _p_git_stashed == 0 )) ; then
         echo -n "S"
     fi
 }
