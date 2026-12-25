@@ -2,7 +2,7 @@
 #
 # Shows the current time in HHMM (24 hour) format.
 
-_p_hhmm () {
+function _p_hhmm {
     command date +%H%M
 }
 

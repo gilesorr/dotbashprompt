@@ -14,7 +14,7 @@
 # example) and passing it in the colours would break this.  So use the
 # _c_<code> not the _pc_<colour> code for colours.
 
-_p_topright_clock () {
+function _p_topright_clock {
     _p_clock_colour="${1}"
     _p_clock_hilight="${2}"
 
