@@ -5,8 +5,11 @@
 # shellcheck disable=SC1091  # "<file> was not specified as input"
 # shellcheck disable=SC2154  # "referenced but not assigned"
 
+# User-settable, true/false:
+wantsUptime="true"
+
 echo "Prompt Title: blupnk256_2 - blue-pink-256-colours (take 2)"
-echo "Includes:     user@host, dir, git, newline, screen/tmux indicator, battery, return value, load indicator"
+echo "Includes:     optional uptime, user@host, dir, git, newline, screen/tmux indicator, battery, return value, conditional load indicator"
 echo "For:          a dark background"
 echo "Requires:     git, 256 colour terminal"
 source "${PROMPTDIR}/session/_p_256warning"
@@ -19,25 +22,24 @@ source "${PROMPTDIR}/machine/_p_powerconnected"
 source "${PROMPTDIR}/machine/_p_powerpercent"
 source "${PROMPTDIR}/machine/_p_loadcaret"
 source "${PROMPTDIR}/directory/_p_tildepwd"
-source "${PROMPTDIR}/directory/_p_xtermtitle"
+source "${PROMPTDIR}/directory/_p_termtitle"
+source "${PROMPTDIR}/machine/_p_uptime"
 
 # 021 057 093 129 165 201
 
 _p_pink="\[\033[038;5;201m\]"
 _p_blue="\[\033[038;5;021m\]"
-if (( UID == 0 ))
-then
+if (( UID == 0 )) ; then
     _p_usercolour="${_pc_b_red}"
 else
     _p_usercolour="${_p_pink}"
 fi
 
-_p_xtermtitle # generates the _p_TITLEBAR variable
+_p_termtitle # generates the _p_TITLEBAR variable
 
-prompt_command () {
+function prompt_command {
     _p_retval=$? # capture the return value before you change it w/prompt
-    if (( _p_retval == 0 ))
-    then
+    if (( _p_retval == 0 )) ; then
         # disappear the return value if it's zero
         _p_retval=""
     fi
@@ -47,6 +49,10 @@ PROMPT_COMMAND=" prompt_command ; ${PROMPT_COMMAND} "
 
 # add the titlebar:
 PS1="${_p_TITLEBAR}"
+# add uptime if wanted:
+if $wantsUptime ; then
+    PS1+="${_p_pink}\$(_p_uptime)${_pc_nocolour} "
+fi
 # add user @ hostname:
 PS1+="${_p_usercolour}\u"
 PS1+="${_p_blue}@"
@@ -65,17 +71,14 @@ PS1+=" ${_p_pink}\$(_p_git)"
 PS1+="\n"
 PS1+="${_p_pink}"
 # add indicators if in tmux or screen:
-if ${_p_in_tmux}
-then
+if ${_p_in_tmux} ; then
     PS1+="[t]"
 fi
-if ${_p_in_screen}
-then
+if ${_p_in_screen} ; then
     PS1+="[s]"
 fi
 # add battery indicator (if we have one):
-if ${_p_has_battery}
-then
+if ${_p_has_battery} ; then
     PS1+="\$(_p_powerconnected)\$(_p_powerpercent)% "
 fi
 PS1+="${_pc_nocolour}"
