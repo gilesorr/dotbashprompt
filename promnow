@@ -18,9 +18,11 @@
 #   _p_in_typescript - true or false, is this shell in a typescript session
 #   _p_is_pi     - true if the hardware is a Raspberry Pi
 
-# This is a problematic hard-coded value: change it if you install the
-# project anywhere other than the suggested location.
-export PROMPTDIR="${HOME}/.bashprompt"
+# Find the prompt directory from the location of the sourced script:
+SCRIPTDIR="$(dirname "${BASH_SOURCE[0]}")"
+PROMPTDIR="$(realpath -- "${SCRIPTDIR}")"
+export PROMPTDIR
+unset SCRIPTDIR
 # we can't use $(dirname ${0}) to get this directory because this isn't run
 # as a script, it's sourced.
 
