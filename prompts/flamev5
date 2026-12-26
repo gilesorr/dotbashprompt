@@ -6,7 +6,7 @@
 
 echo "Prompt Title: flame v5"
 echo "Includes:     user@host, dir w/git, newline, battery, colourblock, retval, $/#"
-echo "              CPU temp.  Semi-ephemeral info (date/time, df, threads/load)"
+echo "              CPU temp.  Semi-ephemeral info (date/time, df, threads/load, uptime)"
 echo "              is printed in the top row in dark gray and may be overwritten."
 echo "For:          a dark background"
 echo "Requires:     git, 256 colour terminal, TrueType font"
@@ -40,7 +40,7 @@ function prompt_command {
         # disappear the return value if it's zero
         _p_retval=""
     fi
-    semiephem="$(date +%m-%d-%H%M) $(_p_df_sl) $(_p_threadload)"
+    semiephem="$(date +%m-%d-%H%M) $(_p_df_sl) $(_p_threadload) $(_p_uptime)"
     # Significant bug waiting to happen here: if  the length of $semiephem
     # is larger than $COLUMNS.  This should be checked for, and $semiephem
     # truncated from the left.
