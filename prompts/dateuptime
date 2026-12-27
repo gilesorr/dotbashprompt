@@ -6,8 +6,12 @@
 # shellcheck disable=SC1117  # "backslash is literal"
 # shellcheck disable=SC2154  # "referenced but not assigned"
 
+# User-settable: number of DAYS machine should be up before the uptime info
+# appears in the prompt:
+_p_minuptime=5
+
 echo "Prompt Title: dateuptime"
-echo "Includes:     date, colourslash pwd, git, uptime, user@host"
+echo "Includes:     date, colourslash pwd, git, uptime (after ${_p_minuptime} days), user@host"
 echo "For:          a dark background"
 echo "Requires:     git"
 
@@ -30,9 +34,8 @@ function prompt_command {
         _p_retval=""
     fi
 
-    # minimum days of uptime before uptime is shown:
-    local minuptime=5
-    if (( $(_p_upseconds) >= ( minuptime * 24 * 60 * 60 ) )) ; then
+    # check uptime before showing it:
+    if (( $(_p_upseconds) >= ( _p_minuptime * 24 * 60 * 60 ) )) ; then
         _p_up="$(_p_uptime)"
     else
         _p_up=""
