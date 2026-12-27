@@ -8,7 +8,7 @@
 #
 # Attempting to re-implement "sa" with linedraw characters
 
-echo "Prompt Title: x2.private (from sa2)"
+echo "Prompt Title: sa2"
 echo "Includes:     git status, colour PWD, newline, battery, user@host"
 echo "For:          a dark background - NOT for text console (linedraw chars fail)"
 echo "Requires:     git"
