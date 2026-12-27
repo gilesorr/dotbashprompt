@@ -29,14 +29,12 @@ after the prompt, that you may end up typing over top of).
 ## Getting Started
 
 Run `git clone https://github.com/gilesorr/dotbashprompt.git
-~/.bashprompt`.  If you choose to check this out anywhere other than
-`~/.bashprompt`, edit `promnow` and modify the one hard-coded line that
-references the directory location.  Now `source ~/.bashprompt/promnow` and
-finally run `promnow` which will give you basic usage information,
-including instructions on how to immediately change your prompt to one of
-those available in the repository (`promnow <prompt-name>`).  `promnow`
-includes and loads its own completions: you can tab-complete any prompt
-name.
+~/.bashprompt` (or another directory of your choosing). Now `source
+~/.bashprompt/promnow` and finally run `promnow` or `p` (same command)
+which will give you basic usage information, including instructions on how
+to immediately change your prompt to one of those available in the
+repository (`p <prompt-name>`). `promnow` and `p` include and load their
+own completions: you can tab-complete any prompt name.
 
 If you want to continue to use a particular prompt, edit your **~/.bashrc**
 and add the following lines at the end:
@@ -47,7 +45,8 @@ promnow one-two > /dev/null # replace "one-two" with the name of a prompt you li
 ```
 
 Sending the output to `/dev/null` squashes the prompt announcement, which
-is only really useful when you're interactively changing prompts.
+is useful when you're interactively changing prompts, but annoying at
+terminal start-up.
 
 
 ## Examples
@@ -68,14 +67,13 @@ want to see in a prompt."
 
 ## Known Issues
 
-I design prompts using a terminal with a black background.  This means
-these prompts commonly look lousy with a light or white background.  This
-is being addressed, but slowly.  Design a better one and send me a pull
-request.
+I design prompts using a terminal with a black background. This means these
+prompts commonly look lousy with a light or white background. Design a
+better one and send me a pull request.
 
 If you've aliased any Unix utility used by the prompt functions (this
 includes but isn't limited to things like ``ls``, ``grep``, ``awk``, and
-``sed``), there's a possibility it will break the prompts.  I try to use
+``sed``), there's a possibility it will break the prompts. I try to use
 `command grep` to get around local aliases and functions, but this hasn't
 been applied entirely consistently.
 

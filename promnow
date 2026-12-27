@@ -42,6 +42,7 @@ function _promnow {
     COMPREPLY=( ${compreply[@]#${_pn_dir}/} )
 }
 complete -F _promnow promnow
+complete -F _promnow p
 
 # as this isn't called directly by the user, give it a name that won't
 # clutter the user's name space (as much - originally "promnow_help").
@@ -160,5 +161,9 @@ function promnow {
     else
         _promnow_help
     fi
+}
+
+function p {
+    promnow "$@"
 }
 
