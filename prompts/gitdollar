@@ -6,7 +6,7 @@
 # shellcheck disable=SC2154  # "referenced but not assigned"
 
 echo "Prompt Title: gitdollar - a dollar sign, with extras"
-echo "Includes:     branch$"
+echo "Includes:     branch, git modifications, $"
 echo "For:          a dark background"
 echo "Requires:     git"
 
